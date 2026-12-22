@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Helper — шпаргалки по Python</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1017;color:#f2f4fa;font:16px/1.5 "Segoe UI",Arial,sans-serif;--mint:#60efd0;--line:#292f3d;--muted:#a6afc1;color-scheme:dark}
+main,nav,footer{max-width:1160px;width:90%;margin:auto}header{background:#11141c;border-bottom:1px solid var(--line)}
+nav,.row,.logo,button,.search,.tags{display:flex;align-items:center}nav{height:74px;gap:32px}.logo{font:bold 23px Arial;letter-spacing:-1px;margin-right:4%;color:white;text-decoration:none}.logo b{color:var(--mint)}.logo i{background:var(--mint);color:#0d1520;font:bold 23px monospace;padding:3px 6px 6px;border-radius:9px;margin-right:11px}
+button,input{color:inherit;font:inherit;background:none;border:none}button{cursor:pointer;gap:8px;color:var(--muted);padding:0;font-size:15px;font-weight:500}button:hover,a:hover{color:white}button svg,.search svg{width:19px;height:19px;flex:none}nav button{height:100%;position:relative}nav button:last-child{margin-left:auto}nav button.active,.saved,.more,a{color:var(--mint)}nav .active:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--mint)}
+.hero{position:relative;padding:52px 0 35px}.hero>div{position:relative;z-index:1;width:65%}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,4vw,56px);letter-spacing:-2px;line-height:1.16}h1 span{color:var(--mint)}.hero p{margin:12px 0 25px;font-size:18px;color:var(--muted)}.search{border:1px solid #363f50;border-radius:12px;background:#181d28;padding:0 17px;gap:12px;height:56px;max-width:640px;color:var(--muted)}input{width:100%;min-width:0;outline:none;color:white}input::placeholder{color:#949db1}.search:focus-within{border-color:var(--mint)}kbd{border:1px solid #3b4354;border-radius:5px;font:14px monospace;padding:3px 8px}
+.art{position:absolute;width:36%;height:100%;right:0;top:0;background:radial-gradient(ellipse,#25484160,transparent 69%)}.art:before{content:"";position:absolute;inset:0;background:linear-gradient(#51678133 1px,transparent 1px),linear-gradient(90deg,#51678133 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(ellipse,#000,transparent 74%)}.art svg{position:relative;width:100%;height:100%}
+.tags{gap:9px;flex-wrap:wrap;padding-bottom:26px}.tags button,.reset{border-radius:30px;padding:8px 17px;border:1px solid #2c3341;background:#151a24;color:#bdc5d4;font-size:14px}.tags .active,.tags button:hover,.reset{background:var(--mint);color:#09201d;border-color:var(--mint);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}article,.doc{border:1px solid var(--line);border-radius:16px;padding:22px;background:#161b25;min-width:0}.row{justify-content:space-between;gap:10px}.badge{color:var(--tone);background:color-mix(in srgb,var(--tone) 11%,transparent);font:600 13px/1.6 "Segoe UI",Arial;padding:2px 10px;border-radius:6px}h2{font-size:23px;letter-spacing:-.45px;margin:12px 0 4px}article p,.doc p,li{color:#b2bbcc}article p{font-size:15px}.editor{background:#0b0e15;border:1px solid #262d38;border-radius:10px;margin:17px 0 0;overflow:hidden}.editor .row{padding:10px 15px;border-bottom:1px solid #222733;color:#8994aa;font:13px Consolas,monospace}.editor button{font-size:13px;font-family:"Segoe UI",Arial}.editor svg{width:16px;height:16px}pre{font:15px/1.65 Consolas,monospace;margin:0;overflow:auto;padding:14px;color:#dce3ee;tab-size:4}article>.editor pre{min-height:103px}pre i{display:inline-block;width:30px;color:#68748a;font-style:normal;user-select:none}.kw{color:#c59aff}.fn{color:#74cdff}.num{color:#ffbd79}.str{color:#8ee4ae}.op{color:#fb8fae}.more{margin-top:16px;font-size:14px}.more svg{transition:transform .2s;width:16px}.more[aria-expanded=true] svg{transform:rotate(180deg)}.explain{margin-top:13px}.explain pre,.sample pre{padding:7px 0;color:var(--mint);white-space:pre-wrap}.sample{display:grid;grid-template-columns:1fr 1fr;margin:16px 0;background:#0d111a;border-radius:10px;padding:14px}.sample div{min-width:0}small{color:#97a2b7}.empty{text-align:center;padding:45px 0;grid-column:1/-1}.reset{margin:18px auto}.doc{max-width:860px;margin-bottom:20px;padding:30px}.doc h2{margin:22px 0 8px}.doc h2:first-child{margin-top:0}.doc p,li{margin:10px 0}.doc a{overflow-wrap:anywhere}footer{margin-top:48px;padding:25px 0 36px;border-top:1px solid var(--line);color:#8c96a9;font-size:14px}footer button{font-size:14px}[hidden]{display:none!important}
+@media(max-width:900px){nav{gap:18px}.logo{margin:0}.hero>div{width:70%}.art{width:30%}.grid{gap:12px}article{padding:16px}nav button{font-size:14px}}
+@media(max-width:760px){nav{height:auto;flex-wrap:wrap;gap:0;justify-content:space-between;padding-top:15px}.logo{width:100%;font-size:21px}nav button{height:52px;font-size:13px}nav button svg{display:none}nav button:last-child{margin:0}.hero{padding:32px 0 22px}.hero>div{width:100%}.hero p{font-size:16px}.art{display:none}.grid{grid-template-columns:1fr}.tags{gap:6px}.tags button{padding:6px 12px;font-size:13px}h1{letter-spacing:-1px;font-size:clamp(26px,7.4vw,40px)}kbd{display:none}input{font-size:14px}.doc{padding:18px}footer{flex-wrap:wrap}pre{font-size:14px}}
+body{background:#0c0e13;--line:#292e38;--mint:#78a4ff;--muted:#a1a9bb}
+header{background:#101217}nav,main,footer{max-width:1240px;width:90%}nav{height:76px;gap:40px}nav .active:after{height:3px;box-shadow:0 -4px 16px #3972ff;background:#548aff}.logo{font-size:25px}.logo i{background:linear-gradient(135deg,#669fff,#1945e6);color:white;font:bold 19px/39px Arial;width:40px;text-align:center;padding:0;letter-spacing:-2px;transform:skew(-7deg);border-radius:11px;box-shadow:inset 0 1px #98c7ff,0 4px 22px #2350ea38}.logo b{color:#558aff}
+nav button:last-child{border:1px solid #323844;border-radius:11px;padding:10px 16px;height:auto;color:#dce4f4}nav button:last-child.active{background:#213867}nav button:last-child:after{display:none}
+.hero{padding:40px 4% 42px;margin:30px 0 26px;border-radius:24px;border:1px solid #273450;background:radial-gradient(ellipse 46% 120% at 80% 60%,#1939958a,transparent),linear-gradient(110deg,#151924,#10172a 74%,#101829);overflow:hidden}.hero>div{width:66%}.art{width:44%;right:0;background:none;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 92%,transparent)}.art:before{display:none}
+.eyebrow{font:600 12px Consolas,monospace;letter-spacing:2px;color:#91baff;display:flex;align-items:center;gap:10px;margin-bottom:15px}.eyebrow em{height:7px;width:7px;background:#5a97ff;border-radius:50%;box-shadow:0 0 12px #357fff}
+h1{font-size:clamp(32px,4.1vw,60px);font-weight:700;letter-spacing:-2.3px}h1 span{background:linear-gradient(105deg,#a0ceff,#568cff 65%,#5475ff);background-clip:text;color:transparent}.hero p{color:#bac2d5;margin:12px 0 27px;font-size:17px}.search{max-width:570px;width:87%;background:#0c101b;border:1px solid #3c4864;box-shadow:0 6px 22px #0002}.search svg{color:#8cafff}
+.tags{gap:10px;margin-bottom:24px;padding:0}.tags button{font-size:15px;border-radius:11px;padding:11px 18px;background:#16191f;border-color:#272c36}.tags strong{font:600 16px Consolas;color:#8da9d9}.tags .active,.tags button:hover,.reset{background:#3169f6;border-color:#598bff;color:white;box-shadow:0 4px 16px #1440c033}.tags button:hover strong,.tags .active strong{color:white}
+.grid{gap:22px}article,.doc{background:linear-gradient(120deg,#191d26,#15181f);border-color:#2c313d;border-radius:19px;padding:25px;transition:border-color .2s}article:hover{border-color:#486197}h2{font-size:25px;margin:14px 0 4px}.editor{background:#0c0f16;border-color:#292e39;margin-top:20px;border-radius:13px}.editor .row{background:#11141d;padding:11px 17px}.editor .row:before{content:'';width:8px;height:8px;background:#548eff;box-shadow:0 0 9px #3367ff;border-radius:50%;margin-right:9px}.editor .row{justify-content:start;gap:0}.editor button{margin-left:auto}article>.editor pre{padding:17px;min-height:117px;font-size:16px}.more{font-size:15px}.try{float:right;color:#aec9ff}.demo{clear:both;padding:16px;background:#0e1118;border-radius:10px}.demo input{padding:10px;border:1px solid #344664;border-radius:7px;margin:8px 0}.demo output{font:16px Consolas;color:#9bcaff;overflow-wrap:anywhere}.demo:not([hidden]){margin-top:54px}
+@media(max-width:1100px){.tags{gap:7px}.tags button{font-size:14px;padding:9px 12px}.try{float:none}.demo:not([hidden]){margin-top:10px}nav{gap:20px}.hero p{font-size:15px}}
+@media(max-width:760px){nav{height:auto;gap:0}nav button:last-child{padding:0;background:none;border:0}nav button:last-child.active{background:none;color:var(--mint)}nav button{font-size:12px}.hero{padding:22px 18px;margin:16px 0}.hero>div{width:100%}.art{display:block;width:110px;height:80px;right:-6px;top:6px}.hero h1{font-size:clamp(23px,5.6vw,36px);letter-spacing:-1px}.hero p{margin:13px 0 18px;font-size:14px}.search{width:100%;height:48px;padding:0 10px}.tags{gap:6px;margin-bottom:16px}.tags button{font-size:13px;padding:8px 12px}.tags strong{display:none}article{padding:17px}article>.editor pre{font-size:14px;padding:12px}h2{font-size:22px}.eyebrow{margin-bottom:9px}.grid{gap:15px}}
+@media(max-width:470px){.art{width:86px;height:58px;top:-6px;right:4px}.hero h1{margin-top:19px}.hero{padding:17px 13px}.search input{font-size:13px}nav,main,footer{width:93%}}
+</style>
+<header><nav><a class="logo" href="#home"><i>&lt;/&gt;</i>Code<b>Helper</b></a></nav></header>
+<main><section class="hero"><div><div class="eyebrow"><em></em> PYTHON 3</div><h1></h1><p id="sub"></p><label class="search"><input aria-label="Поиск" placeholder="Найти тему, команду или задачу…"><button hidden aria-label="Очистить поиск">✕</button><kbd>/</kbd></label></div>
+<aside class="art" aria-hidden="true"><svg viewBox="0 0 520 310" fill="none">
+<defs>
+<linearGradient id="top" x2=".85" y2="1"><stop stop-color="#b2e0ff"/><stop offset=".26" stop-color="#508dff"/><stop offset=".65" stop-color="#2552ed"/><stop offset="1" stop-color="#102678"/></linearGradient>
+<linearGradient id="rim"><stop stop-color="#97e3ff"/><stop offset=".1" stop-color="#3879ff"/><stop offset=".43" stop-color="#1033bb"/><stop offset=".5" stop-color="#609cff"/><stop offset=".57" stop-color="#274ceb"/><stop offset=".88" stop-color="#10257c"/><stop offset="1" stop-color="#427eff"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#fff"/><stop offset=".53" stop-color="#93ebff"/><stop offset="1" stop-color="#608bff"/></linearGradient>
+<filter id="blur" x="-50%" y="-80%" width="200%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>
+<pattern id="iso" width="86" height="46" patternUnits="userSpaceOnUse"><path d="M0 0L86 46M0 46L86 0" stroke="#75adff" opacity=".16"/><circle cx="43" cy="23" r="1.6" fill="#8bcaff" opacity=".42"/></pattern>
+<path id="face" d="M-135 -10L-24 -69Q0 -81 24 -69L135 -10Q154 0 135 10L24 69Q0 81 -24 69L-135 10Q-154 0 -135 -10Z"/>
+<g id="tile"><use href="#face" fill="#174aff" filter="url(#blur)" y="14"/><path d="M-144 0V14Q-144 20 -135 25L-24 84Q0 96 24 84L135 25Q144 20 144 14V0" fill="url(#rim)" stroke="#689aff"/><use href="#face" fill="url(#top)" stroke="url(#edge)" stroke-width="1.8"/><use href="#face" transform="scale(.92)" stroke="white" opacity=".25"/></g>
+<g id="orb"><circle r="10" fill="#3272ff" filter="url(#blur)"/><circle r="4" fill="#aaddff" stroke="#4279ff" stroke-width="2"/></g>
+</defs>
+<rect width="520" height="310" fill="url(#iso)"/>
+<path d="M20 190L155 118M380 179L485 235M314 97L447 26M109 38L216 95M50 259L156 202" stroke="#5488ff" stroke-width="1.4"/>
+<use href="#orb" x="62" y="168"/><use href="#orb" x="447" y="26"/><use href="#orb" x="109" y="38"/><use href="#orb" x="453" y="218"/><use href="#orb" x="84" y="241"/>
+<g transform="translate(264 105)"><use href="#tile" y="98" opacity=".68"/><use href="#tile" y="49" opacity=".88"/><use href="#tile"/>
+<g transform="matrix(1 .53 -1 .53 0 -2)" stroke-linejoin="round" stroke-linecap="round" stroke-width="10"><path id="glyph" d="M-29 -19L-48 0L-29 19M9 -29L-9 29M29 -19L48 0L29 19" stroke="#112bc0" transform="translate(1 5)"/><use href="#glyph" transform="translate(-1 -5)" style="stroke:white"/><path d="M-29 -19L-48 0L-29 19M9 -29L-9 29M29 -19L48 0L29 19" stroke="white"/></g></g></svg></aside></section>
+<div class="tags"></div><section id="results" aria-live="polite"></section></main>
+<footer class="row">Code Helper · 10 класс<button onclick="location.hash='project'">О проекте ↗</button></footer>
+<script>
+const {cards,about,sources,swot,conclusion}={
+  "cards": [
+    {
+      "topic": "Списки",
+      "title": "Сортировка списка",
+      "desc": "Расположить числа по возрастанию.",
+      "code": "nums = [5, 2, 8, 1, 3]\nresult = sorted(nums)\nprint(result)",
+      "out": "[1, 2, 3, 5, 8]",
+      "why": "sorted возвращает новый список. Исходный nums остаётся прежним. Для обратного порядка укажи sorted(nums, reverse=True).",
+      "task": false,
+      "inp": ""
+    },
+    {
+      "topic": "Циклы",
+      "title": "Цикл for и range()",
+      "desc": "Повторить действие заданное число раз.",
+      "code": "for i in range(1, 4):\n    print(i ** 2)",
+      "out": "1\n4\n9",
+      "why": "Правая граница не входит в диапазон. Переменная i принимает значения 1, 2 и 3. Оператор ** возводит каждое число в квадрат.",
+      "task": false,
+      "inp": ""
+    },
+    {
+      "topic": "Строки",
+      "title": "Разворот строки",
+      "desc": "Прочитать символы в обратном порядке.",
+      "code": "word = \"привет\"\nprint(word[::-1])",
+      "out": "тевирп",
+      "why": "Третье число в срезе задаёт шаг. Шаг −1 начинает обход с конца строки.",
+      "task": false,
+      "inp": ""
+    },
+    {
+      "topic": "Условия",
+      "title": "Проверка на чётность",
+      "desc": "Определить, делится ли число на два без остатка.",
+      "code": "n = 14\nif n % 2 == 0:\n    print(\"Чётное\")\nelse:\n    print(\"Нечётное\")",
+      "out": "Чётное",
+      "why": "Оператор % вычисляет остаток. Для сравнения используй два знака равенства. Один знак присваивает значение.",
+      "task": false,
+      "inp": ""
+    },
+    {
+      "topic": "Основы",
+      "title": "Ввод двух чисел",
+      "desc": "Считать целые числа из одной строки и сложить их.",
+      "code": "a, b = map(int, input().split())\nprint(a + b)",
+      "out": "15",
+      "why": "input читает строку, split отделяет слова по пробелам, а int превращает каждое в число. Введи ровно два целых числа.",
+      "task": false,
+      "inp": "7 8"
+    },
+    {
+      "topic": "Функции",
+      "title": "Функция с return",
+      "desc": "Вычислить площадь прямоугольника.",
+      "code": "def area(a, b):\n    return a * b\n\nprint(area(6, 4))",
+      "out": "24",
+      "why": "При вызове a получает 6, b получает 4. return передаёт результат в print. Его можно также записать в переменную.",
+      "task": false,
+      "inp": ""
+    },
+    {
+      "topic": "Словари",
+      "title": "Подсчёт букв",
+      "desc": "Узнать, сколько раз встречается каждая буква.",
+      "code": "freq = {}\nfor ch in \"какао\":\n    freq[ch] = freq.get(ch, 0) + 1\nprint(freq)",
+      "out": "{'к': 2, 'а': 2, 'о': 1}",
+      "why": "Каждая буква служит ключом. Если ключа ещё нет, get возвращает заданный по умолчанию ноль.",
+      "task": false,
+      "inp": ""
+    },
+    {
+      "topic": "Списки",
+      "title": "Отбор элементов",
+      "desc": "Собрать только положительные числа.",
+      "code": "nums = [-3, 0, 5, 2]\npos = [x for x in nums if x > 0]\nprint(pos)",
+      "out": "[5, 2]",
+      "why": "Условие проверяется для каждого x. Ноль исключён строгим сравнением.",
+      "task": false,
+      "inp": ""
+    },
+    {
+      "topic": "Основы",
+      "title": "Деление с остатком",
+      "desc": "Перевести минуты в часы и минуты.",
+      "code": "minutes = 145\nprint(minutes // 60, minutes % 60)",
+      "out": "2 25",
+      "why": "Целая часть частного даёт полные часы, остаток даёт минуты. Проверка — 2 × 60 + 25 = 145.",
+      "task": false,
+      "inp": ""
+    },
+    {
+      "topic": "Строки",
+      "title": "Разбить и соединить",
+      "desc": "Заменить пробелы между словами на дефисы.",
+      "code": "words = \"учим  Python вместе\".split()\nprint(\"-\".join(words))",
+      "out": "учим-Python-вместе",
+      "why": "split без аргументов пропускает повторяющиеся пробелы. join вставляет разделитель между словами.",
+      "task": false,
+      "inp": ""
+    },
+    {
+      "topic": "Циклы",
+      "title": "Цикл while",
+      "desc": "Вывести обратный отсчёт.",
+      "code": "n = 3\nwhile n > 0:\n    print(n)\n    n -= 1",
+      "out": "3\n2\n1",
+      "why": "Проверка выполняется перед каждой итерацией. Если забыть уменьшить n, цикл продолжится бесконечно.",
+      "task": false,
+      "inp": ""
+    },
+    {
+      "topic": "Условия",
+      "title": "Сравнение трёх вариантов",
+      "desc": "Определить знак числа.",
+      "code": "x = -5\nif x > 0:\n    print(\"Плюс\")\nelif x < 0:\n    print(\"Минус\")\nelse:\n    print(\"Ноль\")",
+      "out": "Минус",
+      "why": "Срабатывает первая подходящая ветка. До else выполнение дойдёт только при x, равном нулю.",
+      "task": false,
+      "inp": ""
+    },
+    {
+      "topic": "Словари",
+      "title": "Перебор словаря",
+      "desc": "Получить ключ и значение одновременно.",
+      "code": "scores = {\"Аня\": 5, \"Илья\": 4}\nfor name, mark in scores.items():\n    print(name, mark)",
+      "out": "Аня 5\nИлья 4",
+      "why": "Метод items выдаёт пары. На каждой итерации имя попадает в name, а оценка в mark.",
+      "task": false,
+      "inp": ""
+    },
+    {
+      "topic": "Функции",
+      "title": "Параметр по умолчанию",
+      "desc": "Задать степень, которую можно изменить при вызове.",
+      "code": "def power(x, n=2):\n    return x ** n\n\nprint(power(3), power(3, 3))",
+      "out": "9 27",
+      "why": "В первом вызове Python подставит 2. Во втором значение 3 заменит степень по умолчанию.",
+      "task": false,
+      "inp": ""
+    },
+    {
+      "topic": "Циклы",
+      "title": "Сумма цифр числа",
+      "desc": "Дано целое неотрицательное число. Найди сумму его цифр.",
+      "code": "n = int(input())\ntotal = 0\nwhile n > 0:\n    total += n % 10\n    n //= 10\nprint(total)",
+      "out": "14",
+      "why": "По очереди прибавляем 2, 7, 0 и 5. Для входного нуля цикл пропускается, поэтому ответ тоже равен нулю.",
+      "task": true,
+      "inp": "5072",
+      "hint": "Остаток от деления на 10 даёт последнюю цифру. Как её убрать?"
+    },
+    {
+      "topic": "Строки",
+      "title": "Слово-палиндром",
+      "desc": "Проверь, одинаково ли читается одно слово в обе стороны. Регистр букв не учитывай.",
+      "code": "s = input().lower()\nprint(\"ДА\" if s == s[::-1] else \"НЕТ\")",
+      "out": "ДА",
+      "why": "После lower получаем «топот». Развёрнутая строка совпадает с исходной. Для слова «код» ответ будет «НЕТ».",
+      "task": true,
+      "inp": "Топот",
+      "hint": "Приведи буквы к одному регистру и используй срез с отрицательным шагом."
+    },
+    {
+      "topic": "Списки",
+      "title": "Второй максимум",
+      "desc": "В строке даны целые числа. Выведи второе по величине различное число или НЕТ, если такого нет.",
+      "code": "nums = set(map(int, input().split()))\na = sorted(nums)\nif len(a) >= 2:\n    print(a[-2])\nelse:\n    print(\"НЕТ\")",
+      "out": "7",
+      "why": "После сортировки остаются 2, 4, 7, 9. Индекс −2 указывает на предпоследний элемент. Проверка длины защищает от ошибки на вводе «9 9».",
+      "task": true,
+      "inp": "4 9 9 2 7",
+      "hint": "Сначала избавься от повторов с помощью set."
+    },
+    {
+      "topic": "Функции",
+      "title": "Простое число",
+      "desc": "Дано целое число от 1 до миллиона. Выведи ДА, если оно простое, иначе НЕТ.",
+      "code": "def prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n\nprint(\"ДА\" if prime(int(input())) else \"НЕТ\")",
+      "out": "ДА",
+      "why": "Для 29 достаточно проверить делители от 2 до 5. Равенство в условии важно для квадратов, например для 25.",
+      "task": true,
+      "inp": "29",
+      "hint": "Если число составное, один из делителей не больше квадратного корня."
+    },
+    {
+      "topic": "Условия",
+      "title": "Существует ли треугольник",
+      "desc": "Даны три положительных целых длины. Можно ли составить из них невырожденный треугольник? Выведи ДА или НЕТ.",
+      "code": "a, b, c = sorted(map(int, input().split()))\nprint(\"ДА\" if a + b > c else \"НЕТ\")",
+      "out": "НЕТ",
+      "why": "После сортировки самая длинная сторона стоит последней. При 3 + 4 = 7 все точки лежат на одной прямой.",
+      "task": true,
+      "inp": "7 3 4",
+      "hint": "Сравни самую длинную сторону с суммой двух остальных."
+    },
+    {
+      "topic": "Словари",
+      "title": "Частота слова",
+      "desc": "В первой строке даны слова без знаков препинания, во второй — искомое слово. Сколько раз оно встречается без учёта регистра?",
+      "code": "counts = {}\nfor word in input().lower().split():\n    counts[word] = counts.get(word, 0) + 1\nkey = input().lower()\nprint(counts.get(key, 0))",
+      "out": "2",
+      "why": "Оба написания слова «кот» попадают под один ключ. Если слова нет в словаре, get вернёт ноль.",
+      "task": true,
+      "inp": "Кот пёс кот\nкот",
+      "hint": "Используй словарь, где ключом будет слово в нижнем регистре."
+    },
+    {
+      "topic": "Основы",
+      "title": "Последняя цифра",
+      "desc": "Дано целое число. Выведи последнюю цифру его записи.",
+      "code": "n = abs(int(input()))\nprint(n % 10)",
+      "out": "7",
+      "why": "Модуль равен 147. При делении на 10 остаётся 7. Если пропустить abs, для −147 в Python получится 3.",
+      "task": true,
+      "inp": "-147",
+      "hint": "Сначала убери знак числа с помощью abs."
+    }
+  ],
+  "sources": [
+    [
+      "Python Software Foundation. An Informal Introduction to Python",
+      "https://docs.python.org/3/tutorial/introduction.html",
+      "Числа, строки и срезы"
+    ],
+    [
+      "Python Software Foundation. More Control Flow Tools",
+      "https://docs.python.org/3/tutorial/controlflow.html",
+      "Циклы, ветвления и функции"
+    ],
+    [
+      "Python Software Foundation. Data Structures",
+      "https://docs.python.org/3/tutorial/datastructures.html",
+      "Списки, множества и словари"
+    ],
+    [
+      "Python Software Foundation. Built-in Functions",
+      "https://docs.python.org/3/library/functions.html",
+      "Ввод данных и сортировка"
+    ],
+    [
+      "MDN Web Docs. Window.localStorage",
+      "https://developer.mozilla.org/ru/docs/Web/API/Window/localStorage",
+      "Хранение избранного в браузере"
+    ],
+    [
+      "GitHub Docs. Configuring a publishing source for your GitHub Pages site",
+      "https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site",
+      "Публикация сайта"
+    ],
+    [
+      "Australian Government. Do a SWOT analysis",
+      "https://business.gov.au/planning/business-plans/do-a-swot-analysis",
+      "Методика SWOT-анализа"
+    ]
+  ],
+  "swot": [
+    [
+      "S · Сильные стороны",
+      "Поиск по коду и описанию помогает, даже если ученик забыл название команды. Например, по слову «остаток» можно найти оператор %.",
+      "Подсказка открывается отдельно от решения. Скачанную копию можно показать в классе без интернета."
+    ],
+    [
+      "W · Слабые стороны",
+      "В первой версии только Python и семь задач. Ученик не может запустить свой вариант кода на сайте.",
+      "Избранное хранится в браузере и не переносится со школьного компьютера на домашний."
+    ],
+    [
+      "O · Возможности",
+      "Учитель может предложить задачи по темам, на которых класс чаще ошибается. Одноклассники могут прислать свои примеры через GitHub.",
+      "На уроке можно сравнить время поиска решения с сайтом и без него. Это покажет, какие темы стоит упростить."
+    ],
+    [
+      "T · Угрозы",
+      "Ученик может скопировать решение без понимания. На защите стоит попросить объяснить алгоритм и изменить входные данные.",
+      "Школьная сеть может ограничить доступ к GitHub Pages. Для показа стоит взять локальную копию на флешке."
+    ]
+  ],
+  "about": "Индивидуальный учебный проект · 10 класс · ИТ-профиль\n\n## Проблема\n\nУченик понимает, как решить задачу, но забыл одну команду. Например, как отсортировать список, сохранив исходный порядок в оригинале? В длинном уроке приходится заново искать нужный фрагмент.\n\n## Цель\n\nСоздать русскоязычный справочник, в котором школьник сможет найти короткий пример на Python, увидеть результат и применить приём в самостоятельной задаче.\n\n## Ход работы\n\nВыбрать темы школьного курса, составить примеры и задачи, реализовать поиск и избранное, затем сравнить вывод каждой программы с ожидаемым ответом.\n\n## Результат\n\nВ справочнике 14 шпаргалок и 7 задач по семи темам. Вывод всех программ проверен на указанных данных в Python 3. Сайт написан на HTML, CSS и JavaScript. Сервер для запуска не нужен.\n\n## Как показать проект\n\nВведи «сортировка», открой объяснение sorted и перейди к задачам. Найди «Второй максимум» и попробуй объяснить, почему для чисел 4 9 9 2 7 ответ равен 7. Открой подсказку, затем сравни свой алгоритм с решением.",
+  "conclusion": "Главный вывод — справочник подходит для повторения знакомых приёмов. Следующий шаг — дать одноклассникам три задания и записать время поиска и число верных решений. Пока такой проверки нет, нельзя утверждать, что сайт ускоряет работу."
+}
+const $=s=>document.querySelector(s)
+const paths={home:'M12 6Q6 3 2 5V19Q6 17 12 20Q18 17 22 19V5Q18 3 12 6V20',tasks:'M7 7L2 12L7 17M17 7L22 12L17 17M14 4L10 20',project:'M12 22A10 10 0 1 1 12 2A10 10 0 1 1 12 22M12 11V17M12 7V7.5',fav:'M5 4Q5 3 6 3H18Q19 3 19 4V21L12 16L5 21Z',search:'M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21',down:'M5 9L12 16L19 9',copy:'M9 9H21V21H9ZM15 6V3H3V15H6'}
+const icon=(k,fill=false)=>'<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="'+(fill?'currentColor':'none')+'"><path d="'+paths[k]+'"/></svg>'
+const marks=['⊞','{ }','⑂','↻','Aa','[ ]','≡','ƒ'];const pages={home:'Шпаргалки',tasks:'Задачи',project:'О проекте',fav:'Избранное'}
+const topics=['Все темы','Основы','Условия','Циклы','Строки','Списки','Словари','Функции']
+const colors=['','#f9cb86','#ff97aa','#bb9aff','#80bcff','#63e5c4','#efa6ff','#ffab77']
+const input=$('input'),results=$('#results')
+let page,topic=0,saved=new Set()
+try{saved=new Set(JSON.parse(localStorage.getItem('codehelper.v1')||'[]'))}catch{}
+for(const [id,name] of Object.entries(pages)){
+ $('nav').insertAdjacentHTML('beforeend','<button id="'+id+'" onclick="location.hash=this.id">'+icon(id)+name+'</button>')
+}
+$('.search').insertAdjacentHTML('afterbegin',icon('search'))
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function highlight(s){
+ return s.split('\n').map((line,i)=>'<i>'+(i+1)+'</i>'+line.replace(/"[^"]*"|[a-zA-Z_]+|\d+|[+*%=<>/-]+/g,t=>{
+ const c=t.startsWith('"')?'str':/^\d/.test(t)?'num':/^(if|else|elif|in|for|while|return|def|False|True)$/.test(t)?'kw':/^(sorted|input|print|split|get|int|range|items|abs|len|set|map|join|lower|area|prime|power)$/.test(t)?'fn':/^[a-zA-Z_]/.test(t)?'':'op'
+ return c?'<span class="'+c+'">'+esc(t)+'</span>':esc(t)
+ })).join('\n')
+}
+function toggle(btn){
+ const el=btn.nextElementSibling
+ el.hidden=!el.hidden
+ btn.setAttribute('aria-expanded',!el.hidden)
+}
+function more(title,body){
+ return '<button class="more" aria-expanded="false" onclick="toggle(this)">'+title+icon('down')+'</button><div class="explain" hidden>'+body+'</div>'
+}
+function bookmark(i,btn){
+ saved.has(i)?saved.delete(i):saved.add(i)
+ try{localStorage.setItem('codehelper.v1',JSON.stringify([...saved]))}catch{}
+ if(page==='fav')return render()
+ btn.classList.toggle('saved');btn.innerHTML=icon('fav',saved.has(i));btn.setAttribute('aria-pressed',saved.has(i))
+}
+async function copyCode(btn,i){
+ const original=btn.innerHTML
+ try{await navigator.clipboard.writeText(cards[i].code);btn.textContent='Скопировано ✓'}
+ catch{const t=document.createElement('textarea');t.value=cards[i].code;document.body.append(t);t.select();btn.textContent=document.execCommand('copy')?'Скопировано ✓':'Выдели код вручную';t.remove()}
+ setTimeout(()=>btn.innerHTML=original,1700)
+}
+const demo='<button class="more try" aria-expanded="false" onclick="toggle(this)">Попробовать на своих числах '+icon('down')+'</button><div class="explain demo" hidden><label>Целые числа через пробел<input value="5 2 8 1 3" oninput="sortDemo(this)" maxlength="160"></label><output>[1, 2, 3, 5, 8]</output></div>'
+function sortDemo(field){
+ const values=field.value.trim().split(/\s+/)
+ field.parentNode.nextElementSibling.textContent=values.every(v=>/^[+-]?\d+$/.test(v)&&Number.isSafeInteger(Number(v)))?'['+values.map(Number).sort((a,b)=>a-b).join(', ')+']':'Введи целые числа через пробел, например 9 3 −2'.replace('−','-')
+}
+
+function card(c,i){
+ const on=saved.has(i)
+ const code='<div class="editor"><div class="row">Python 3<button onclick="copyCode(this,'+i+')">'+icon('copy')+'Копировать</button></div><pre><code>'+highlight(c.code)+'</code></pre></div>'
+ const io='<div class="sample"><div><small>Ввод</small><pre>'+esc(c.inp)+'</pre></div><div><small>Вывод</small><pre>'+esc(c.out)+'</pre></div></div>'
+ return '<article><div class="row"><span class="badge" style="--tone:'+colors[topics.indexOf(c.topic)]+'">'+c.topic+(page==='fav'&&c.task?' · Задача':'')+'</span><button class="'+(on?'saved':'')+'" aria-pressed="'+on+'" aria-label="В избранное — '+c.title+'" onclick="bookmark('+i+',this)">'+icon('fav',on)+'</button></div><h2>'+c.title+'</h2><p>'+c.desc+'</p>'+
+ (c.task?io+more('Подсказка','<p>'+c.hint+'</p>')+more('Решение',code+'<p style="margin-top:12px">'+c.why+'</p>'):
+ code+(i===0?demo:'')+more('Вывод и объяснение',(c.inp?io:'<small>Вывод</small><pre>'+esc(c.out)+'</pre>')+'<p>'+c.why+'</p>'))+'</article>'
+}
+const norm=s=>s.toLowerCase().replaceAll('ё','е')
+function render(){
+ $('.search button').hidden=!input.value
+ $('kbd').hidden=!!input.value
+ $('.tags').hidden=page==='project';$('.tags').innerHTML=page==='project'?'':topics.map((t,i)=>'<button class="'+(topic===i?'active':'')+'" onclick="topic='+i+';render()"><strong>'+marks[i]+'</strong>'+t+'</button>').join('')
+ results.className=page==='project'?'':'grid'
+ if(page==='project'){
+ results.innerHTML='<div class="doc">'+about.split('\n\n').map(x=>x.startsWith('## ')?'<h2>'+x.slice(3)+'</h2>':'<p>'+x+'</p>').join('')+'</div><div class="doc"><h2>SWOT-анализ</h2>'+swot.map(([a,b,c])=>'<h3>'+a+'</h3><ul><li>'+b+'</li><li>'+c+'</li></ul>').join('')+'<p>'+conclusion+'</p></div><div class="doc"><h2>Библиография</h2><p>Электронные ресурсы · Дата обращения 22.12.2026</p><ol>'+sources.map(([a,u,b])=>'<li><a target="_blank" rel="noopener" href="'+u+'">'+a+'</a> — '+b+'</li>').join('')+'</ol></div>'
+ return
+ }
+ const terms=norm(input.value.trim()).split(/\s+/)
+ let output=''
+ cards.forEach((c,i)=>{
+ if(page==='fav'?!saved.has(i):c.task!==(page==='tasks'))return
+ if(topic&&c.topic!==topics[topic])return
+ const content=norm([c.title,c.desc,c.topic,c.why,c.code].join(' '))
+ if(terms.every(t=>content.includes(t)))output+=card(c,i)
+ })
+ results.innerHTML=output||'<div class="empty">'+(page==='fav'&&!saved.size?'Здесь появятся сохранённые примеры. Нажми на закладку в карточке.<button class="reset" onclick="location.hash=&quot;home&quot;">К шпаргалкам</button>':'Ничего не найдено. Попробуй другую тему или команду.<button class="reset" onclick="start()">Сбросить поиск</button>')+'</div>'
+}
+function start(){
+ page=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'home'
+ topic=0;input.value=''
+ for(const k of Object.keys(pages))$('#'+k).classList.toggle('active',page===k)
+ $('h1').innerHTML=pages[page]+(['home','tasks'].includes(page)?' по <span>Python</span>':'')
+ $('#sub').textContent={home:'Найди нужную команду и посмотри, как она работает.',tasks:'Попробуй решить сам, затем открой подсказку или решение.',fav:'Твои закладки в этом браузере.',project:'Code Helper · Индивидуальный учебный проект'}[page]
+ $('.search').hidden=page==='project'
+ render();window.scrollTo(0,0)
+}
+input.oninput=render
+$('.search button').onclick=()=>{input.value='';render();input.focus()}
+window.onhashchange=start
+window.onkeydown=e=>{if(e.key==='/'&&document.activeElement.tagName!=="INPUT"&&page!=='project'){e.preventDefault();input.focus()}if(e.key==='Escape'&&document.activeElement===input){input.value='';render();input.blur()}}
+start()
+</script></html>
+
+
